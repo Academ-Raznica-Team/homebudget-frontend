@@ -11,13 +11,21 @@ import { AccountsPage, CategoriesPage } from './pages/Directories'
 import TransactionsPage, { TransactionEditor } from './pages/Transactions'
 import { HouseholdSettings, ProfilePage } from './pages/Settings'
 import Notifications from './pages/Notifications'
+import BudgetsPage from './pages/Budgets'
+import GoalsPage from './pages/Goals'
+import RecurringPage from './pages/Recurring'
+import AnalyticsPage from './pages/Analytics'
 
-type View = 'dashboard' | 'transactions' | 'accounts' | 'categories' | 'notifications' | 'households' | 'profile'
+type View = 'dashboard' | 'transactions' | 'accounts' | 'categories' | 'budgets' | 'goals' | 'recurring' | 'analytics' | 'notifications' | 'households' | 'profile'
 const menu: { id:View; icon:string;label:string;requiresHousehold?:boolean }[]=[
   {id:'dashboard',icon:'▦',label:'Обзор',requiresHousehold:true},
   {id:'transactions',icon:'⇄',label:'Операции',requiresHousehold:true},
   {id:'accounts',icon:'▤',label:'Счета',requiresHousehold:true},
   {id:'categories',icon:'◇',label:'Справочники',requiresHousehold:true},
+  {id:'budgets',icon:'▥',label:'Бюджеты',requiresHousehold:true},
+  {id:'goals',icon:'◈',label:'Финансовые цели',requiresHousehold:true},
+  {id:'recurring',icon:'↻',label:'Регулярные платежи',requiresHousehold:true},
+  {id:'analytics',icon:'▴',label:'Аналитика',requiresHousehold:true},
   {id:'notifications',icon:'◷',label:'Уведомления',requiresHousehold:true},
   {id:'households',icon:'⌂',label:'Домохозяйства'},
   {id:'profile',icon:'◉',label:'Мой профиль'},
@@ -40,6 +48,10 @@ function HouseholdWorkspace({household,user,view,onNavigate,revision,onChange}:{
     {view==='accounts'&&<AccountsPage household={household} items={accounts.data} onChange={onChange}/>}
     {view==='categories'&&<CategoriesPage household={household} items={categories.data} counterparties={counterparties.data} onChange={onChange}/>}
     {view==='transactions'&&<TransactionsPage {...base} user={user} revision={revision} onChange={onChange} onNew={()=>setCreate(true)}/>}
+    {view==='budgets'&&<BudgetsPage household={household} categories={categories.data} revision={revision} onChange={onChange}/>}
+    {view==='goals'&&<GoalsPage household={household} accounts={accounts.data} revision={revision} onChange={onChange}/>}
+    {view==='recurring'&&<RecurringPage household={household} accounts={accounts.data} categories={categories.data} revision={revision} onChange={onChange}/>}
+    {view==='analytics'&&<AnalyticsPage household={household} revision={revision} onChange={onChange}/>}
     {view==='notifications'&&<Notifications household={household} revision={revision} onChange={onChange}/>}
     {create&&<TransactionEditor {...base} onClose={()=>setCreate(false)} onChange={onChange}/>}
   </>

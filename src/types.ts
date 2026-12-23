@@ -26,3 +26,18 @@ export type NotificationPage = Page<NotificationItem> & { unread_count: number }
 export const accountTypes: Record<AccountType, string> = { CASH: 'Наличные', BANK: 'Банковский счёт', CARD: 'Карта', SAVINGS: 'Накопительный' }
 export const operationTypes: Record<OperationType, string> = { INCOME: 'Доход', EXPENSE: 'Расход', TRANSFER: 'Перевод' }
 export const roleNames: Record<Role, string> = { OWNER: 'Владелец', MEMBER: 'Участник' }
+
+export type BudgetLimit = { id: number; category_id: number; amount: string; spent: string; remaining: string; exceeded: boolean }
+export type Budget = { id: number; household_id: number; month: string; total_amount: string; spent: string; remaining: string; exceeded: boolean; limits: BudgetLimit[] }
+export type GoalStatus = 'ACTIVE' | 'COMPLETED' | 'ARCHIVED'
+export type Goal = {
+  id: number; household_id: number; account_id: number; name: string; target_amount: string;
+  target_date: string | null; status: GoalStatus; current_amount: string; remaining: string; progress_percent: string; reached: boolean
+}
+export type Frequency = 'DAILY' | 'WEEKLY' | 'MONTHLY' | 'YEARLY'
+export type RecurringPayment = {
+  id: number; household_id: number; name: string; type: CategoryType; account_id: number; category_id: number;
+  amount: string; frequency: Frequency; next_date: string; is_active: boolean; is_due: boolean
+}
+export const goalStatuses: Record<GoalStatus, string> = { ACTIVE:'Активна',COMPLETED:'Завершена',ARCHIVED:'В архиве' }
+export const frequencies: Record<Frequency,string> = { DAILY:'Ежедневно',WEEKLY:'Еженедельно',MONTHLY:'Ежемесячно',YEARLY:'Ежегодно' }

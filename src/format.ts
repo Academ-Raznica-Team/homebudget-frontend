@@ -51,3 +51,25 @@ export function parseRussianDate(text: string): string | null {
   return day <= days[month - 1] ? yyyy+'-'+mm+'-'+dd : null
 }
 
+
+export function monthLabel(month: string) {
+  const [year, value] = month.split('-').map(Number)
+  const date = new Date(2000, value-1, 1)
+  date.setFullYear(year)
+  return new Intl.DateTimeFormat('ru-RU',{year:'numeric', month:'long'}).format(date)
+}
+
+export function shiftMonth(month: string, offset: number): string {
+  const [year, value] = month.split('-').map(Number)
+  const total = year*12+value-1+offset
+  const nextYear = Math.floor(total/12)
+  if (nextYear<1 || nextYear>9999) return month
+  const nextMonth = ((total%12)+12)%12+1
+  return String(nextYear).padStart(4,'0')+'-'+String(nextMonth).padStart(2,'0')
+}
+
+export function percentOf(amount: string, total: string): number {
+  const a = cents(amount), t = cents(total)
+  if(t <= 0n) return a > 0n ? 100 : 0
+  return Math.max(0, Math.min(100, Number(a*10000n/t)/100))
+}
