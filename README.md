@@ -2,6 +2,10 @@
 
 Русскоязычный интерфейс домашней бухгалтерии на React, TypeScript и Vite. Работает с HomeBudget Backend 0.8.1. Существующий Vite proxy направляет запросы /api на http://127.0.0.1:8000.
 
+## Коробочный запуск
+
+Для локального запуска всего приложения (frontend, backend и PostgreSQL) используй Docker Compose из соседнего репозитория `homebudget-backend`. В этом режиме Node.js на компьютере не требуется: Docker соберёт React и запустит Nginx на http://localhost:8080. Подробнее — [инструкция backend](https://github.com/Academ-Raznica-Team/homebudget-backend#коробочный-запуск-docker-compose).
+
 ## Запуск разработки
 
 1. Запустить PostgreSQL и backend по инструкции homebudget-backend.
