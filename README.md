@@ -1,6 +1,6 @@
 # HomeBudget Frontend
 
-Русскоязычный интерфейс домашней бухгалтерии на React, TypeScript и Vite. Работает с HomeBudget Backend 0.8.1. Существующий Vite proxy направляет запросы /api на http://127.0.0.1:8000.
+Русскоязычный интерфейс домашней бухгалтерии на React, TypeScript и Vite. Работает с HomeBudget Backend 1.0.0 (API /api/v1). Существующий Vite proxy направляет запросы /api на http://127.0.0.1:8000.
 
 ## Коробочный запуск
 
@@ -35,6 +35,8 @@ npm run dev
 
 ## Проверка
 
+[GitHub Actions](https://github.com/Academ-Raznica-Team/homebudget-frontend/actions) автоматически запускает ESLint и production-сборку на Node.js 24.
+
 ```powershell
 npm run build
 npm run lint
@@ -45,3 +47,4 @@ npm run lint
 В рабочем развёртывании frontend и API должны быть доступны через один origin с обратным прокси. Vite dev server предназначен только для разработки.
 
 Поля дат показывают и принимают ДД.ММ.ГГГГ; запросы к API используют ISO YYYY-MM-DD. Неверные даты (включая 31.02) не отправляются.
+
