@@ -178,3 +178,51 @@ input[type=checkbox] { width: 16px; height: 16px; accent-color: var(--primary); 
 .defaults-action{display:flex;flex-direction:column;gap:5px;max-width:100%}
 .defaults-action button{white-space:normal}
 .setup-details{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:13px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:13px}
+
+/* Planning and reporting pages */
+.nav{overflow:auto;min-height:0;scrollbar-width:thin;scrollbar-color:#537864 transparent}
+.nav button{padding-block:10px;flex-shrink:0}
+.sidebar{gap:18px}
+.sidebar-bottom{flex-shrink:0}
+.period-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.period-toolbar .month-select{width:auto;min-width:170px;font-weight:650;text-transform:capitalize}
+.progress-track{height:9px;border-radius:20px;overflow:hidden;background:#e8eee8}
+.progress-track span{height:100%;display:block;border-radius:20px;background:#568e6d;transition:width .22s}
+.progress-track.over span{background:#c66c59}
+.budget-limits,.category-totals{display:grid;gap:16px;padding-top:5px}
+.budget-limit{padding-block:4px 13px;border-bottom:1px solid var(--border)}
+.budget-limit:last-child{border-bottom:0;padding-bottom:0}
+.compact-title{min-height:0;margin-bottom:8px;font-size:13px;font-weight:650}
+.limit-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:12px;margin-top:8px}
+.limit-foot b{color:#567166;font-weight:650;text-align:right}
+.limit-editor{display:grid;grid-template-columns:1.55fr 1fr auto;align-items:end;gap:8px}
+.remove-limit{height:40px;width:32px}
+.goal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.goal-card{display:flex;flex-direction:column;gap:10px;min-height:242px}
+.goal-card .section-title{margin:0}
+.goal-card h2{overflow-wrap:anywhere}
+.goal-card .card-actions{margin-top:auto}
+.goal-total{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin-top:6px}
+.goal-total strong{font-size:25px;line-height:1.4;letter-spacing:-.7px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.status-pill{display:inline-flex;font-size:11px;font-weight:600;background:#eff1ee;color:#68776c;padding:5px 9px;border-radius:20px;white-space:nowrap;line-height:1.3}
+.status-good{background:#e8f4e7;color:#287952}
+.status-due{background:#fff0dd;color:#9e621f}
+.wrap-actions,.wrap-segment{flex-wrap:wrap}
+.payment-details{display:grid;gap:8px;margin:6px 0}
+.payment-details div{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;font-size:13px}
+.payment-details dt{color:var(--muted)}
+.payment-details dd{margin:0;font-weight:600;text-align:right;overflow-wrap:anywhere}
+.period-form{display:grid;grid-template-columns:1fr 1fr auto auto;gap:12px;align-items:end}
+.period-hint{margin-top:11px;font-size:12px}
+.balance-summary{display:flex;gap:26px;flex-wrap:wrap;margin-bottom:13px}
+.balance-summary>div{display:grid;gap:4px}
+.balance-summary strong{font-size:21px;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+.balance-chart{display:block;width:100%;height:230px;max-width:100%;margin-bottom:8px}
+.category-total .section-title{font-size:13px;gap:4px}
+.category-total strong{overflow-wrap:anywhere}
+.category-total b{white-space:nowrap;font-size:13px}
+details summary{font-weight:650;cursor:pointer;padding:3px 0;color:#315d46}
+.analytics-table{min-width:480px}
+@media(min-height:850px){.nav button{padding-block:12px}}
+@media(max-width:850px){.period-form{grid-template-columns:1fr 1fr}.sidebar{gap:14px}}
+@media(max-width:660px){.nav button{padding-block:10px}.sidebar{gap:12px}.goal-grid{grid-template-columns:1fr}.period-form{gap:9px}.balance-chart{height:190px}.budget-limit .section-title{flex-wrap:wrap}.analytics-table td:nth-child(2),.analytics-table th:nth-child(2),.analytics-table td:nth-child(3),.analytics-table th:nth-child(3){display:table-cell}.analytics-table{min-width:480px}.wrap-segment button{padding:9px 10px}.balance-summary{gap:16px}.balance-summary strong{font-size:18px}}

@@ -35,7 +35,7 @@ export function CashflowChart({ data }: { data: Analytics }) {
 
 export default function Dashboard({ household, user, accounts, categories, revision, onRefresh, onNavigate, onNewTransaction }: {
   household: Household; user: User; accounts: Account[]; categories: Category[]; revision: number;
-  onRefresh: () => void; onNavigate: (page: 'accounts' | 'transactions' | 'categories') => void; onNewTransaction: () => void;
+  onRefresh: () => void; onNavigate: (page: 'accounts' | 'transactions' | 'categories' | 'analytics') => void; onNewTransaction: () => void;
 }) {
   const analytics = useQuery<Analytics>(householdPath(household.id, '/analytics?date_from='+monthStart()+'&date_to='+today()), revision)
   const transactions = useQuery<Page<Transaction>>(householdPath(household.id, '/transactions?limit=5'), revision)
@@ -51,7 +51,7 @@ export default function Dashboard({ household, user, accounts, categories, revis
       <section className="metric"><span className="metric-label"><span className="metric-icon negative">↘</span> Расходы за месяц</span><strong className="negative">{analytics.data ? money(analytics.data.expense) : '—'}</strong><small>С начала месяца</small></section>
     </div>
     <div className="dashboard-grid">
-      <section className="panel"><div className="section-title"><h2>Денежный поток</h2><span className="subtle">{dateLabel(monthStart()).slice(0,5)} — {dateLabel(today()).slice(0,5)}</span></div>
+      <section className="panel"><div className="section-title"><h2>Денежный поток</h2><button className="text-button" onClick={()=>onNavigate('analytics')}>Подробнее →</button></div>
         <ErrorBox message={analytics.error} retry={onRefresh}/>{analytics.loading ? <Loading/> : analytics.data && <CashflowChart data={analytics.data}/>}
       </section>
       <section className="panel"><div className="section-title"><h2>Мои счета</h2>{household.role==='OWNER' && <button className="text-button" onClick={()=>onNavigate('accounts')}>Управлять →</button>}</div>
