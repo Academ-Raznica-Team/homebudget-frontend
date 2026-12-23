@@ -1,75 +1,40 @@
-# React + TypeScript + Vite
+# HomeBudget Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Русскоязычный интерфейс домашней бухгалтерии на React, TypeScript и Vite. Работает с HomeBudget Backend 0.8.1. Существующий Vite proxy направляет запросы /api на http://127.0.0.1:8000.
 
-Currently, two official plugins are available:
+## Запуск разработки
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Запустить PostgreSQL и backend по инструкции homebudget-backend.
+2. В корне frontend выполнить:
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```powershell
+npm ci
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+3. Открыть http://localhost:5173. Если пользователь не зарегистрирован — создать аккаунт (пароль от 12 символов). Создать или выбрать домохозяйство; по умолчанию новые пространства автоматически получают стандартные счета и категории. Для старого пространства нажать «Добавить стандартные счета и категории» в настройках домохозяйства. Указать фактический начальный остаток до первой операции. Для дохода/расхода нужна подходящая категория, для перевода — два разных счёта.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Интерфейс первого релиза
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- Регистрация, вход, выход, профиль (смена email требует текущего пароля).
+- Домохозяйства, роли, создание, переименование, удаление, приглашения и управление участниками.
+- Обзор: остаток, доходы и расходы текущего месяца, денежный поток, последние операции.
+- Счета и категории с архивированием, контрагенты.
+- История операций, поиск, фильтры, пагинация, создание, изменение и удаление в соответствии с правами.
+- Персональные уведомления: обновление, отметка о прочтении, фильтр непрочитанных.
+- Адаптивный интерфейс, состояния загрузки и ошибки API.
 
+Отдельные экраны настройки бюджетов, финансовых целей, регулярных платежей и подробной аналитики с экспортом войдут в следующий релиз frontend. Существующие API этих функций остаются доступны через Swagger backend.
+
+## Проверка
+
+```powershell
+npm run build
+npm run lint
 ```
+
+Сборка не содержит демонстрационные данные или локальное хранилище финансовых записей. Авторизация использует HttpOnly-cookie backend через общий origin; изменяющие запросы передают X-CSRF-Token из cookie homebudget_csrf. Денежные значения отправляются серверу десятичными строками; запятая при вводе нормализуется в точку. Общий баланс отображается без вычислений с плавающей точкой.
+
+В рабочем развёртывании frontend и API должны быть доступны через один origin с обратным прокси. Vite dev server предназначен только для разработки.
+
+Поля дат показывают и принимают ДД.ММ.ГГГГ; запросы к API используют ISO YYYY-MM-DD. Неверные даты (включая 31.02) не отправляются.
